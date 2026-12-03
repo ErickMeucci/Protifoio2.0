@@ -53,4 +53,29 @@
   }
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const revealTargets = Array.from(document.querySelectorAll('.section > .container'));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px 40px 0px' });
+    revealTargets.forEach((target) => {
+      // Deep links and restored scroll positions must never start hidden.
+      if (target.getBoundingClientRect().top < window.innerHeight) return;
+      observer.observe(target);
+      target.classList.add('reveal-ready', 'reveal-pending');
+    });
+    reducedMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        observer.disconnect();
+        revealTargets.forEach((target) => target.classList.add('is-visible'));
+      }
+    });
+  }
 })();
