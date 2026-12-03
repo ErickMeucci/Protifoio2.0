@@ -1,725 +1,138 @@
-html {
-    scroll-behavior: smooth; /* Habilita a rolagem suave */
+:root {
+  --ink: #202020; --muted: #565656; --line: #d0d0d0; --radius: 1.25rem; --header-height: 5rem;
+  font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: #ececec;
+  scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 1rem);
 }
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    line-height: 1.6;
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.7; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-underline-offset: .25em; }
+button, .button, .text-link { touch-action: manipulation; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #175b79; outline-offset: 5px; }
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p { margin-top: 0; }
+h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -.045em; }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); margin-bottom: 1.5rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.15rem; letter-spacing: -.025em; }
+p { margin-bottom: 1rem; }
+.container { width: min(100% - 3rem, 74rem); margin-inline: auto; }
+.section { padding-block: clamp(4.5rem, 8vw, 8rem); }
+.eyebrow { font-size: .875rem; font-weight: 700; letter-spacing: .15em; line-height: 1.5; margin-bottom: 1.4rem; }
+.mountain-light { background: #ececec url('assets/mountain-light.webp') center bottom / cover no-repeat; }
+.mountain-white { background: #fff url('assets/mountain-white.webp') center bottom / cover no-repeat; }
+.skip-link { position: fixed; z-index: 100; top: .5rem; left: .5rem; padding: .75rem 1rem; background: #fff; transform: translateY(-180%); }
+.skip-link:focus { transform: none; }
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(220,220,220,.96); border-bottom: 1px solid rgba(32,32,32,.12); }
+.nav { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.portifolio { font-size: 1.65rem; font-weight: 800; letter-spacing: -.06em; text-decoration: none; white-space: nowrap; }
+.portifolio span { color: #555; }
+.nav-links { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; }
+.nav-links a { display: block; font-size: .95rem; text-decoration: none; padding-block: .75rem; }
+.nav-links a:hover, .nav-links a:focus-visible { text-decoration: underline; }
+.menu-toggle { background: transparent; border: 1px solid #666; padding: .5rem 1rem; border-radius: .4rem; }
+.hero { min-height: min(56rem, calc(100svh - var(--header-height))); display: flex; align-items: center; padding-block: 4rem 5rem; }
+.hero-content > .eyebrow { margin-bottom: 1.5rem; }
+.hero h1 { font-size: clamp(3.1rem, 9.5vw, 8.25rem); font-weight: 800; letter-spacing: -.075em; line-height: .97; margin: 0 0 3rem; }
+.hero h1 span { color: #4e4e4e; }
+.hero-bottom { display: flex; gap: 3rem; align-items: center; justify-content: space-between; }
+.hero-intro > p:first-child { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.6; }
+.hero-role { font-size: 1rem; color: var(--muted); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; background: var(--ink); color: #fff; border: 1px solid var(--ink); border-radius: .4rem; padding: .7rem 1.25rem; text-decoration: none; font-size: .95rem; font-weight: 700; transition: background .2s, color .2s; }
+.button:hover { background: #444; }
+.button-outline { background: rgba(255,255,255,.8); color: var(--ink); }
+.button-outline:hover { color: #fff; background: var(--ink); }
+.imagem { display: flex; gap: 1.4rem; flex-shrink: 0; }
+.imagem a { display: grid; justify-items: center; gap: .5rem; text-decoration: none; font-size: .875rem; font-weight: 700; }
+.imagem img { width: 4.5rem; height: 4.5rem; border-radius: 50%; transition: transform .2s; }
+.imagem a:hover img { transform: translateY(-4px); }
+.about-content { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.portrait-frame { background: #dedede; border-radius: var(--radius); padding: 1.25rem; transform: rotate(-3deg); box-shadow: 0 1.25rem 3rem #0000000d; }
+.portrait { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .6rem; filter: grayscale(100%); }
+.about-text p:not(.eyebrow) { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.tags li { font-size: .875rem; line-height: 1.4; border: 1px solid #bfbfbf; padding: .4rem .7rem; border-radius: .35rem; background: rgba(255,255,255,.6); }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; }
+.section-heading h2 { margin-bottom: 0; }
+.section-heading > p { max-width: 17rem; color: var(--muted); margin-bottom: 0; }
+.project-container { display: grid; gap: 2rem; }
+.project { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: var(--radius); border: 1px solid #d1d1d1; background: #fafafa; box-shadow: 0 .5rem 2rem #00000005; }
+.project-visual { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 2rem; background: #e1e1e1; }
+.project-visual > img { width: 100%; aspect-ratio: 8/5; object-fit: contain; border-radius: .5rem; }
+.project-copy { padding: clamp(1.5rem, 3vw, 2.75rem); min-width: 0; }
+.project-copy .eyebrow { font-size: .875rem; color: #5c5c5c; letter-spacing: .06em; }
+.project-copy h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.project-copy > p:not(.eyebrow) { color: var(--muted); }
+.project-note { font-size: .875rem; margin: 1.5rem 0 0; }
+.text-link { display: inline-block; margin-top: 1.7rem; padding-block: .5rem; font-weight: 700; }
+.project-diagram { flex-direction: column; gap: 2rem; background: linear-gradient(140deg,#d9d9d9,#f1f1f1); text-align: center; }
+.diagram-label { font-size: .875rem; font-weight: 700; letter-spacing: .08em; }
+.diagram-flow { width: min(100%,19rem); display: grid; gap: 1.25rem; position: relative; }
+.diagram-flow::before { content: ''; position: absolute; left: 50%; top: 1rem; bottom: 1rem; border-left: 1px solid #777; }
+.diagram-flow > * { position: relative; padding: .9rem; border: 1px solid #b5b5b5; background: #f7f7f7; border-radius: .5rem; }
+.diagram-flow > strong { background: #292929; color: #fff; border-color: #292929; }
+.project-diagram > p { font-size: .875rem; margin: 0; }
+.diagram-dark { background: #303030; color: #f2f2f2; }
+.diagram-dark .diagram-flow { color: #202020; }
+.diagram-dark .diagram-flow > strong { border-color: #777; }
+.video-type { display: flex; flex-direction: column; text-align: left; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.2; letter-spacing: -.05em; }
+.video-type span { color: #bcbcbc; }
+.carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.carousel-button { border: 1px solid #aaa; background: #fafafa; padding: .65rem 1rem; min-height: 2.75rem; border-radius: .4rem; }
+.carousel-button:hover { background: #ddd; }
+.project-status { margin: 0; color: var(--muted); font-size: .875rem; text-align: center; }
+.resume-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2.5rem, 6vw, 6rem); }
+.experience > h3, .resume-details h3 { margin-bottom: 1.5rem; }
+.experience-item { border-left: 1px solid #aaa; padding: .3rem 0 1.7rem 1.5rem; }
+.experience-item .date { color: var(--muted); font-size: .875rem; margin-bottom: .5rem; }
+.experience-item h4 { margin-bottom: .8rem; }
+.experience-item h4 span { color: var(--muted); }
+.experience-item p:not(.date) { color: var(--muted); }
+.resume-details { display: grid; gap: 2rem; align-content: start; }
+.resume-details > div { border-bottom: 1px solid var(--line); padding-bottom: 1.7rem; }
+.resume-details h4 { font-size: 1rem; line-height: 1.5; letter-spacing: 0; }
+.resume-details p { color: var(--muted); }
+.contact-content { max-width: 52rem; text-align: center; }
+.contact-content h2 { font-size: clamp(2.5rem, 6vw, 5rem); }
+.contact-content > p:not(.eyebrow) { color: var(--muted); max-width: 35rem; margin: 0 auto 1.8rem; }
+.contact-email { display: inline-block; font-size: clamp(1rem, 3vw, 1.75rem); font-weight: 700; overflow-wrap: anywhere; }
+.contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin-top: 1.8rem; }
+.contact-links a { padding: .5rem; }
+footer { background: #303030; color: #e9e9e9; padding-block: 1.5rem; font-size: .875rem; }
+.footer-content { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.footer-content p { margin: 0; }
+@media (max-width: 52rem) {
+  :root { --header-height: 4.5rem; }
+  .nav { flex-wrap: wrap; gap: 0; padding-block: .7rem; min-height: 4.5rem; }
+  .nav-links { width: 100%; flex-wrap: wrap; gap: .25rem 1.5rem; padding-top: .5rem; }
+  .nav-links a { padding-block: .6rem; }
+  .menu-toggle:not([hidden]) { display: block; }
+  .nav-links[data-enhanced] { display: none; }
+  .nav-links[data-enhanced].is-open { display: flex; }
+  .hero { min-height: auto; padding-block: 4rem; }
+  .hero-bottom { flex-direction: column; align-items: start; gap: 2.5rem; }
+  .about-content { grid-template-columns: 1fr; }
+  .portrait-frame { max-width: 22rem; width: calc(100% - 1rem); margin-inline: auto; }
+  .section-heading { flex-direction: column; align-items: start; }
+  .section-heading > p { max-width: none; }
+  .project { grid-template-columns: 1fr; }
+  .project-visual { min-height: 19rem; }
+  .project-diagram { padding: 2.5rem 1.5rem; }
+  .resume-grid { grid-template-columns: 1fr; }
+  .footer-content { flex-direction: column; text-align: center; }
 }
-header {
-    background: #cfcece;
-    color: #000000;
-    padding: 0.2rem 0;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
+@media (max-width: 25rem) {
+  .container { width: calc(100% - 2rem); }
+  .hero h1 { font-size: clamp(2.6rem, 12.6vw, 3.1rem); }
+  .imagem { gap: 1rem; }
+  .imagem img { width: 3.75rem; height: 3.75rem; }
+  .imagem a { font-size: .875rem; }
+  .carousel-controls { gap: .5rem; flex-wrap: wrap; }
+  .project-status { flex-basis: 100%; order: 1; }
 }
-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-left: 0.5%;
-    padding-right: 0.5%;
-}
-nav.portifolio {
-    color: #fff;
-    font-size: 1.3rem;
-    padding: 0;
-    margin: 0 15px;
-}
-.portifolio span {
-    color: #fff;
-    padding: 0;
-}
-nav ul {
-    list-style: none;
-    padding: 0;
-    text-align: right;
-}
-nav ul li {
-    display: inline;
-    margin: 0 15px;
-}
-
-nav ul li a {
-    color: #000000;
-    text-decoration: none;
-    font-size: 1.3rem;
-    position: relative;
-    transition: all 0.3s ease; /* Suaviza a transição */
-}
-/* Animação de hover */
-nav ul li a:hover {
-    color: #ffffff; /* Mudança de cor ao passar o mouse */
-    transform: scale(1.1); /* Aumenta o ícone de forma sutil */
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Adiciona uma sombra suave */
-}
-/* Adiciona um sublinhado animado ao hover */
-nav ul li a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -5px;
-    width: 0;
-    height: 2px;
-    background-color: #ffffff;
-    transition: width 0.3s ease;
-}
-nav ul li a:hover::after {
-    width: 100%;
-}
-section {
-    padding: 1rem 2rem;
-    min-height: 100vh; /* Ocupa a tela inteira */
-    display: flex;
-    color: #000;
-}
-/* Aplicando a imagem de fundo em cada seção */
-#home {
-    background-image: url('Fotos-home/7.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    display: flex;
-    position: relative;
-    text-align: left; /* Centraliza o texto */
-}
-#home h1 {
-    position: absolute;
-    top: 8%; /* Posiciona o <h1> a 20% do topo da tela */
-    left: 50%;
-    transform: translateX(-50%); /* Centraliza horizontalmente */
-    font-size: 16rem;
-    line-height: 1.4;
-}
-#home h2 {
-    position: absolute;
-    top: 17%; /* Posiciona o <h1> a 20% do topo da tela */
-    left: 30%;
-    transform: translateX(-75%); /* Centraliza horizontalmente */
-    font-size: 3rem;
-}
-
-#home p {
-    position: absolute;
-    top: 75%; /* Posiciona o <h1> a 20% do topo da tela */
-    left: 60%;
-    transform: translateX(-20%); /* Centraliza horizontalmente */
-    font-size: 1.5rem;
-}
-
-/* Estilos para os ícones GitHub, LinkedIn e Currículo */
-.imagem {
-    display: flex;
-    flex-direction: center; /* Organiza os ícones em coluna */
-    gap: 1.5rem; /* Espaçamento entre os ícones */
-    position: absolute; /* Mantém a posição fixa */
-    right: 15%; /* Alinha à direita da tela */
-    top: 40%; /* Centraliza verticalmente */
-    transform: translateY(-50%); /* Ajusta para centralizar no meio da tela */
-}
-
-.imagem a {
-    display: inline-block;
-    position: relative;
-    border-radius: 50%; /* Deixa os ícones circulares */
-    transition: transform 0.3s ease, background-color 0.3s ease;
-}
-
-.imagem img {
-    height: 150px; /* Tamanho padrão dos ícones */
-    width: 150px;
-    border-radius: 50%; /* Deixa as imagens dos ícones circulares */
-    transition: transform 0.5s ease;
-}
-
-.imagem a:hover {
-    transform: scale(1.1); /* Aumenta ligeiramente o tamanho ao passar o mouse */
-    background-color: rgba(247, 241, 229, 0.5); /* Fundo claro e menor ao passar o mouse */
-    padding: 5px; /* Adiciona espaço interno suave ao ícone */
-}
-
-.imagem a:hover img {
-    transform: scale(1.05); /* Leve aumento do ícone ao passar o mouse */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Adiciona sombra ao ícone */
-    border: 2px solid rgba(180, 176, 183, 0.8); /* Borda ao redor do ícone */
-}
-
-.Btn {
-    width: 45px;
-    height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    background-color: transparent;
-    position: relative;
-    /* overflow: hidden; */
-    border-radius: 7px;
-    cursor: pointer;
-    transition: all .3s;
-  }
-  
-  .svgContainer {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: transparent;
-    backdrop-filter: blur(0px);
-    letter-spacing: 0.8px;
-    border-radius: 10px;
-    transition: all .3s;
-    border: 1px solid rgba(156, 156, 156, 0.466);
-  }
-  
-  .BG {
-    position: absolute;
-    content: "";
-    width: 100%;
-    height: 100%;
-    background: #181818;
-    z-index: -1;
-    border-radius: 10px;
-    pointer-events: none;
-    transition: all .3s;
-  }
-  
-  .Btn:hover .BG {
-    transform: rotate(35deg);
-    transform-origin: bottom;
-  }
-  
-  .Btn:hover .svgContainer {
-    background-color: rgba(156, 156, 156, 0.466);
-    backdrop-filter: blur(4px);
-  }
-#about {
-    background-image: url('Fotos-home/9.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    font-size: 1.1rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 5rem 2rem;
-    color: #fff;
-    min-height: 100vh;
-}
-
-.about-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    background-color: rgba(85, 85, 85, 0.3); /* Mais transparente */
-    padding: 3rem; /* Aumenta o espaçamento interno */
-    border-radius: 12px; /* Arredonda um pouco mais as bordas */
-    max-width: 1000px; /* Aumenta o tamanho máximo do container */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); /* Sombra mais forte */
-}
-/* Estilo para a imagem de perfil */
-.about-content img {
-    width: 300px; /* Aumenta o tamanho da imagem */
-    height: 300px;
-    border-radius: 50%;
-    border: 4px solid #ddd;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-}
-/* Estilo para o texto */
-.about-text h2 {
-    font-size: 3rem; /* Aumenta o tamanho do título */
-    margin-bottom: 1rem;
-    color: #000000;
-}
-.about-text p {
-    font-size: 1.3rem;
-    line-height: 1.8;
-    color: #000000;
-}
-#projects {
-    position: relative;
-    background-image: url('Fotos-home/7.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    font-size: 1.1rem;
-    padding: 5rem 2rem;
-    color: #fff;
-    min-height: 100vh; /* Mantém a altura mínima para ocupar toda a tela */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-
-#projects h2 {
-    color: black; /* Altera a cor do título para preto */
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-}
-.project-container {
-    position: relative; /* Para posicionar as setas corretamente */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-}
-.project {
-    background-color: rgba(185, 185, 185, 0.7); /* Fundo semitransparente */
-    border-radius: 12px;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    width: 80%; /* Aumenta a largura dos projetos */
-    max-width: 1000px; /* Limita a largura máxima */
-    box-shadow: 0 4px 20px rgba(148, 147, 147, 0.4); /* Adiciona uma sombra para destacar o conteúdo */
-    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animação suave ao passar o mouse */
-    display: none; /* Inicialmente escondido */
-}
-
-.project.active {
-    display: block; /* Apenas o projeto ativo será exibido */
-}
-
-/* Efeito hover para os projetos */
-.project:hover {
-    transform: translateY(-10px); /* Efeito de elevação ao passar o mouse */
-    box-shadow: 0 6px 30px rgba(170, 170, 170, 0.6); /* Intensifica a sombra */
-}
-
-.project h3 {
-    font-size: 2rem; /* Aumenta o tamanho do título */
-    margin-bottom: 1rem;
-    color: #000000;
-}
-
-.project p {
-    font-size: 1.2rem;
-    line-height: 1.8;
-    color: #000000;
-    margin-bottom: 1.5rem;
-}
-
-/* Estilo para a imagem do projeto */
-.project img {
-    width: 100%; /* Ocupa 100% do espaço disponível */
-    max-width: 500px; /* Define um tamanho máximo */
-    height: auto;
-    border-radius: 10px; /* Arredonda as bordas da imagem */
-    margin-bottom: 1rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); /* Adiciona sombra à imagem */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Efeito hover na imagem */
-.project img:hover {
-    transform: scale(1.05); /* Aumenta ligeiramente a imagem ao passar o mouse */
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6); /* Intensifica a sombra da imagem */
-}
-
-/* Centralização do botão para ver o projeto */
-.project a {
-    display: inline-block;
-    padding: 0.7rem 1.5rem;
-    background-color: #000000;
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-top: 1rem;
-    font-size: 1.1rem;
-    font-weight: bold;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Efeito hover no botão */
-.project a:hover {
-    background-color: #ffffff;
-    color: #000000;
-}
-
-/* Estilo das setas */
-/* Estilo para as setas */
-/* Estilo para as setas */
-/* Estilo para as setas */
-#projects .arrow_left,
-#projects .arrow_right {
-    position: absolute;
-    top: 50%; /* Centraliza verticalmente na seção de projetos */
-    transform: translateY(-50%); /* Ajusta para centralizar corretamente */
-    font-size: 3rem;
-    cursor: pointer;
-    color: #333;
-    transition: color 0.3s;
-    z-index: 1; /* Garante que as setas fiquem acima do conteúdo */
-}
-
-#projects .arrow_left {
-    left: 0; /* Fixa na lateral esquerda */
-    margin-left: 20px; /* Ajuste para dar um espaçamento da borda esquerda */
-}
-
-#projects .arrow_right {
-    right: 0; /* Fixa na lateral direita */
-    margin-right: 20px; /* Ajuste para dar um espaçamento da borda direita */
-}
-
-#projects .arrow_left:hover,
-#projects .arrow_right:hover {
-    color: #555; /* Muda a cor ao passar o mouse */
-}
-
-
-
-
-
-#projects .arrow:hover {
-    color: #000;
-}
-
-
-#resume {
-    background-image: url('Fotos-home/9.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    display: flex;
-    position: relative;
-    flex-direction: column;
-    font-size: 1.1rem;
-    padding-top: 2rem;
-
-}
-#resume div{
-    background-color: rgba(231, 231, 231, 0.7);; /* Fundo mais claro */
-    padding: 1rem; /* Espaçamento interno */
-    border-radius: 10px; /* Bordas arredondadas */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra sutil */
-    display: flex;
-    flex-direction: column;
-    font-size: 1rem; /* Tamanho da fonte ajustado */
-    max-width: 800px; /* Largura máxima */
-    margin: 0 auto; /* Centraliza a seção */
-}
-
-#resume h2 {
-    font-size: 2rem; /* Tamanho do título principal */
-    text-align: center; /* Centraliza o título */
-    color: #333; /* Cor do texto */
-}
-
-#resume h3 {
-    font-size: 1.5rem; /* Tamanho dos subtítulos */
-    color: #555; /* Cor do texto dos subtítulos */
-    margin-top: 1.5rem; /* Espaçamento acima */
-}
-
-#resume p {
-    line-height: 1; /* Espaçamento entre linhas */
-    color: #666; /* Cor do texto */
-}
-
-#resume ul {
-    list-style-type: disc; /* Marcadores na lista */
-    padding-left: 1.5rem; /* Espaçamento à esquerda */
-}
-
-#resume strong {
-    color: #000; /* Cor para o texto em negrito */
-}
-
-#contact {
-    background-image: url('Fotos-home/7.png'); /* Imagem de fundo */
-    background-size: cover; /* Cobre todo o fundo */
-    background-position: center; /* Centraliza a imagem */
-    background-attachment: fixed; /* Mantém a imagem fixa ao rolar */
-    font-size: 1.1rem; /* Tamanho da fonte */
-    padding: 2rem; /* Espaçamento interno */
-    text-align: center; /* Centraliza o texto */
-    display: flex; /* Ativa o flexbox */
-    flex-direction: column; /* Organiza os itens em coluna */
-    align-items: center; /* Alinha itens ao centro horizontalmente */
-    justify-content: center; /* Alinha itens ao centro verticalmente */
-}
-footer {
-    background: #333;
-    color: #fff;
-    text-align: center;
-    padding: 0.2rem 0;
-    bottom: 0;
-    width: 100%;
-}
-
-
-
-@media (max-width: 1600px){
-    #home h1 {
-        position: absolute;
-        top: 8%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 50%;
-        transform: translateX(-50%); /* Centraliza horizontalmente */
-        font-size: 14rem;
-        line-height: 1.4;
-    }
-    .imagem {
-        display: flex;
-        flex-direction: center; /* Organiza os ícones em coluna */
-        gap: 1.5rem; /* Espaçamento entre os ícones */
-        position: absolute; /* Mantém a posição fixa */
-        right: 10%; /* Alinha à direita da tela */
-        top: 40%; /* Centraliza verticalmente */
-        transform: translateY(-50%); /* Ajusta para centralizar no meio da tela */
-    }
-
-
-}
-
-
-
-@media (max-width: 1400px){
-    #home h1 {
-        position: absolute;
-        top: 8%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 50%;
-        transform: translateX(-50%); /* Centraliza horizontalmente */
-        font-size: 12rem;
-        line-height: 1.4;
-    }
-    .imagem {
-        display: flex;
-        flex-direction: center; /* Organiza os ícones em coluna */
-        gap: 1.5rem; /* Espaçamento entre os ícones */
-        position: absolute; /* Mantém a posição fixa */
-        right: 8%; /* Alinha à direita da tela */
-        top: 36%; /* Centraliza verticalmente */
-        transform: translateY(-50%); /* Ajusta para centralizar no meio da tela */
-    }
-
-
-}
-@media (max-width: 1200px){
-    #home h1 {
-        position: absolute;
-        top: 13%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 50%;
-        transform: translateX(-50%); /* Centraliza horizontalmente */
-        font-size: 10rem;
-        line-height: 1.4;
-    }
-    .imagem {
-        display: flex;
-        flex-direction: center; /* Organiza os ícones em coluna */
-        gap: 1.2rem; /* Espaçamento entre os ícones */
-        position: absolute; /* Mantém a posição fixa */
-        right: 8%; /* Alinha à direita da tela */
-        top: 32%; /* Centraliza verticalmente */
-        transform: translateY(-50%); /* Ajusta para centralizar no meio da tela */
-    }
-    .imagem img {
-        height: 120px; /* Tamanho padrão dos ícones */
-        width: 120px;
-        border-radius: 50%; /* Deixa as imagens dos ícones circulares */
-        transition: transform 0.5s ease;
-    }
-
-
-}
-@media (max-width: 1000px){
-    #home h1 {
-        position: absolute;
-        top: 21%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 50%;
-        transform: translateX(-50%); /* Centraliza horizontalmente */
-        font-size: 8rem;
-        line-height: 1.4;
-    }
-    #home h2 {
-        position: absolute;
-        top: 22%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 30%;
-        transform: translateX(-75%); /* Centraliza horizontalmente */
-        font-size: 2.5rem;
-    }
-    .imagem {
-        display: flex;
-        flex-direction: center; /* Organiza os ícones em coluna */
-        gap: 1.2rem; /* Espaçamento entre os ícones */
-        position: absolute; /* Mantém a posição fixa */
-        right: 8%; /* Alinha à direita da tela */
-        top: 37%; /* Centraliza verticalmente */
-        transform: translateY(-50%); /* Ajusta para centralizar no meio da tela */
-    }
-    .imagem img {
-        height: 100px; /* Tamanho padrão dos ícones */
-        width: 100px;
-        border-radius: 50%; /* Deixa as imagens dos ícones circulares */
-        transition: transform 0.5s ease;
-    }
-    #projects .arrow_left,
-    #projects .arrow_right {
-        position: absolute;
-        top: 50%; /* Centraliza verticalmente na seção de projetos */
-        transform: translateY(-50%); /* Ajusta para centralizar corretamente */
-        font-size: 2rem;
-        cursor: pointer;
-        color: #333;
-        transition: color 0.3s;
-        z-index: 1; /* Garante que as setas fiquem acima do conteúdo */
-    }
-    
-
-}
-@media (max-width: 800px){
-    #home h1 {
-        position: absolute;
-        top: 30%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 50%;
-        transform: translateX(-50%); /* Centraliza horizontalmente */
-        font-size: 6rem;
-        line-height: 1.4;
-    }
-    #home h2 {
-        position: absolute;
-        top: 28%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 30%;
-        transform: translateX(-75%); /* Centraliza horizontalmente */
-        font-size: 1.8rem;
-    }
-    .imagem {
-        display: flex;
-        flex-direction: center; /* Organiza os ícones em coluna */
-        gap: 1.2rem; /* Espaçamento entre os ícones */
-        position: absolute; /* Mantém a posição fixa */
-        right: 8%; /* Alinha à direita da tela */
-        top: 43%; /* Centraliza verticalmente */
-        transform: translateY(-50%); /* Ajusta para centralizar no meio da tela */
-    }
-    .imagem img {
-        height: 85px; /* Tamanho padrão dos ícones */
-        width: 85px;
-        border-radius: 50%; /* Deixa as imagens dos ícones circulares */
-        transition: transform 0.5s ease;
-    }
-    #home p {
-        position: absolute;
-        top: 70%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 60%;
-        transform: translateX(-20%); /* Centraliza horizontalmente */
-        font-size: 1.3rem;
-    }
-
-
-}
-
-@media (max-width: 670px){
-    header nav ul li a {
-        font-size: 1rem;
-        
-    }
-    .imagem {
-        display: flex;
-        flex-direction: column; /* Organiza os ícones em coluna */
-        gap: 1.2rem; /* Espaçamento entre os ícones */
-        position: absolute; /* Mantém a posição fixa */
-        right: 40%; /* Alinha à direita da tela */
-        top: 60%; /* Centraliza verticalmente */
-        transform: translateY(-50%); /* Ajusta para centralizar no meio da tela */
-    }
-    .imagem img {
-        height: 90px; /* Tamanho padrão dos ícones */
-        width: 90px;
-        border-radius: 50%; /* Deixa as imagens dos ícones circulares */
-        transition: transform 0.5s ease;
-    }
-    #home h1 {
-        position: absolute;
-        top: 10%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 50%;
-        transform: translateX(-50%); /* Centraliza horizontalmente */
-        font-size: 6rem;
-        line-height: 1.4;
-    }
-    #home h2 {
-        position: absolute;
-        top: 10%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 30%;
-        transform: translateX(-75%); /* Centraliza horizontalmente */
-        font-size: 1.8rem;
-    }
-    #home p {
-        position: absolute;
-        top: 80%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 60%;
-        transform: translateX(-20%); /* Centraliza horizontalmente */
-        font-size: 1.1rem;
-    }
-
-}   
-@media (max-width: 670px){
-    #home h1 {
-        position: absolute;
-        top: 15%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 50%;
-        transform: translateX(-50%); /* Centraliza horizontalmente */
-        font-size: 5rem;
-        line-height: 1.4;
-    }
-    #home h2 {
-        position: absolute;
-        top: 14%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 35%;
-        transform: translateX(-75%); /* Centraliza horizontalmente */
-        font-size: 1.8rem;
-    }
-}
-@media (max-width: 490px){
-    #home h1 {
-        position: absolute;
-        top: 15%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 50%;
-        transform: translateX(-50%); /* Centraliza horizontalmente */
-        font-size: 3.5rem;
-        line-height: 1.4;
-    }
-    #home h2 {
-        position: absolute;
-        top: 14%; /* Posiciona o <h1> a 20% do topo da tela */
-        left: 35%;
-        transform: translateX(-75%); /* Centraliza horizontalmente */
-        font-size: 1.4rem;
-    }
-
-}
-@media (max-width: 450px){
-    .about-content img {
-        width: 200px; /* Aumenta o tamanho da imagem */
-        height: 200px;
-        border-radius: 50%;
-        border: 4px solid #ddd;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    }
-    .project h3 {
-        font-size: 1.4rem; /* Aumenta o tamanho do título */
-        margin-bottom: 1rem;
-        color: #000000;
-    }
-    #projects .arrow_left,
-    #projects .arrow_right {
-        position: absolute;
-        top: 50%; /* Centraliza verticalmente na seção de projetos */
-        transform: translateY(-50%); /* Ajusta para centralizar corretamente */
-        font-size: 1rem;
-        cursor: pointer;
-        color: #333;
-        transition: color 0.3s;
-        z-index: 1; /* Garante que as setas fiquem acima do conteúdo */
-    }
-
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

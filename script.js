@@ -1,30 +1,56 @@
-const projects = document.querySelectorAll('.project'); // Seleciona todos os projetos
-const leftArrow = document.querySelector('.arrow_left'); // Seta esquerda
-const rightArrow = document.querySelector('.arrow_right'); // Seta direita
-let currentProject = 0; // Índice do projeto ativo
-
-// Função para atualizar a exibição dos projetos
-function updateProjects() {
-    projects.forEach((project, index) => {
-        if (index === currentProject) {
-            project.classList.add('active');
-        } else {
-            project.classList.remove('active');
-        }
+(() => {
+  'use strict';
+  const menuButton = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('#nav-links');
+  if (menuButton && navLinks) {
+    const mobile = window.matchMedia('(max-width: 52rem)');
+    const setMenu = (open) => {
+      navLinks.classList.toggle('is-open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.textContent = open ? 'Fechar' : 'Menu';
+    };
+    const syncMenu = () => { menuButton.hidden = !mobile.matches; setMenu(false); };
+    navLinks.dataset.enhanced = 'true';
+    menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        setMenu(false);
+        if (mobile.matches) menuButton.focus();
+      }
     });
-}
-
-// Evento para a seta da esquerda
-leftArrow.addEventListener('click', () => {
-    currentProject = (currentProject - 1 + projects.length) % projects.length; // Volta ao último se for o primeiro
-    updateProjects();
-});
-
-// Evento para a seta da direita
-rightArrow.addEventListener('click', () => {
-    currentProject = (currentProject + 1) % projects.length; // Vai para o primeiro se for o último
-    updateProjects();
-});
-
-// Chamada inicial para mostrar o primeiro projeto
-updateProjects();
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenu(false); menuButton.focus();
+      }
+    });
+    mobile.addEventListener('change', syncMenu);
+    syncMenu();
+  }
+  const carousel = document.querySelector('.project-carousel');
+  if (carousel) {
+    const projects = Array.from(carousel.querySelectorAll('.project'));
+    const previous = carousel.querySelector('[data-project-prev]');
+    const next = carousel.querySelector('[data-project-next]');
+    const status = carousel.querySelector('.project-status');
+    const controls = carousel.querySelector('.carousel-controls');
+    if (projects.length > 1 && previous && next && status && controls) {
+      let current = 0;
+      const showProject = (index) => {
+        current = (index + projects.length) % projects.length;
+        projects.forEach((project, i) => { project.hidden = i !== current; });
+        status.textContent = `${current + 1} de ${projects.length}`;
+      };
+      previous.addEventListener('click', () => showProject(current - 1));
+      next.addEventListener('click', () => showProject(current + 1));
+      carousel.addEventListener('keydown', (event) => {
+        if (event.target !== carousel) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault(); showProject(current + (event.key === 'ArrowRight' ? 1 : -1));
+        }
+      });
+      showProject(0); controls.hidden = false;
+    }
+  }
+  const year = document.querySelector('[data-year]');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();

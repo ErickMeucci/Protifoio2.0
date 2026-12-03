@@ -1,131 +1,108 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfólio</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Erick S. Meucci, desenvolvedor de software na RFMobi. C#, ASP.NET, MySQL, integrações com ERPs, gestão patrimonial e RFID.">
+  <meta name="theme-color" content="#ececec">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Erick S. Meucci | Desenvolvedor de software">
+  <meta property="og:description" content="Sistemas web, integrações e soluções que conectam dados a necessidades reais. Conheça meus projetos e minha trajetória.">
+  <title>Erick S. Meucci | Desenvolvedor de software</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <h2 class="portifolio">Portfó<span>lio</span> </h2>
-            <ul>
-                <li><a href="#home">Início</a></li>
-                <li><a href="#about">Sobre Mim</a></li>
-                <li><a href="#projects">Projetos</a></li>
-                <li><a href="#resume">Currículo</a></li>
-                <li><a href="#contact">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <section id="home">
-        <h2>Erick S. Meucci</h2>
-        <h1>Intern DEVELOPER</h1>
-        <p>Tenho 28 anos, atualmente cursando ADS, à procura de um estágio.</p>
-    
-        <!-- Botão personalizado -->
-        <div class="imagem">
-            <a class="git" href="https://github.com/ErickMeucci" target="_blank">
-                <img src="Icones/git-AGR-preview.png" alt="GitHub de Erick Meucci">
-            </a>
-            <a class="link" href="https://www.linkedin.com/in/erick-meucci/" target="_blank">
-                <img src="Icones/link-AGR-preview.png" alt="LinkedIn de Erick Meucci">
-            </a>
-            <a class="curriculo" href="https://docs.google.com/document/d/1ll1E70bCf8jxkbsarCXXUWrTcu4Y0xtC6GjMPANgH4U/edit?usp=sharing" target="_blank">
-                <img src="Icones/curriculo-AGR-preview.png" alt="Currículo de Erick Meucci">
-            </a>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a class="portifolio" href="#home" aria-label="Portfólio de Erick Meucci, início">Portfó<span>lio.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menu</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#home">Início</a></li><li><a href="#about">Sobre mim</a></li><li><a href="#projects">Projetos</a></li><li><a href="#resume">Currículo</a></li><li><a href="#contact">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="home" class="hero mountain-light" aria-labelledby="home-title">
+      <div class="container hero-content">
+        <p class="eyebrow">ERICK S. MEUCCI</p>
+        <h1 id="home-title">Software<br><span>Developer.</span></h1>
+        <div class="hero-bottom">
+          <div class="hero-intro"><p>Da necessidade à solução.<br>Código que conecta sistemas, dados e pessoas.</p><p class="hero-role">Desenvolvedor de software na <strong>RFMobi</strong>.</p><a class="button" href="#projects">Conheça meus projetos</a></div>
+          <div class="imagem" aria-label="Links profissionais">
+            <a href="https://github.com/ErickMeucci" target="_blank" rel="noopener noreferrer"><img src="Icones/git-AGR-preview.png" alt="" width="72" height="72"><span>GitHub</span></a>
+            <a href="https://www.linkedin.com/in/erick-meucci/" target="_blank" rel="noopener noreferrer"><img src="Icones/link-AGR-preview.png" alt="" width="72" height="72"><span>LinkedIn</span></a>
+            <a href="assets/Curriculo_Erick_Meucci.pdf" download><img src="Icones/curriculo-AGR-preview.png" alt="" width="72" height="72"><span>Currículo PDF</span></a>
+          </div>
         </div>
-        
+      </div>
     </section>
-
-    <section id="about">
-        <div class="about-content">
-            <img src="Foto-sobre/eu2.png" alt="Imagem de perfil de Erick Meucci">
-            <div class="about-text">
-                <h2>Sobre Mim</h2>
-                <p>Tenho 28 anos, estudante de Análise e Desenvolvimento de Sistemas, com paixão por tecnologia e programação. Proativo e com perfil analítico, estou sempre em busca de aprimorar minhas habilidades e crescer profissionalmente.</p>
-                
-            </div>
+    <section id="about" class="section mountain-white" aria-labelledby="about-title">
+      <div class="container about-content">
+        <div class="portrait-frame"><img class="portrait" src="assets/erick.webp" alt="Erick Meucci" width="391" height="480" loading="lazy" decoding="async"></div>
+        <div class="about-text"><p class="eyebrow">SOBRE MIM</p><h2 id="about-title">Tecnologia com<br>propósito prático.</h2><p>Sou Erick, desenvolvedor de software com atuação em sistemas web, gestão patrimonial e RFID. Minha trajetória na RFMobi começou com um estágio em 2025 e seguiu como desenvolvedor em 2026.</p><p>Trabalho com C#, ASP.NET e MySQL na evolução de funcionalidades, integração com ERPs e investigação de problemas. Também desenvolvo projetos com Python, PHP e JavaScript.</p><p>Gosto de entender o problema, acompanhar o caminho dos dados e transformar necessidades em soluções claras e funcionais.</p><ul class="tags" aria-label="Principais tecnologias"><li>C#</li><li>ASP.NET</li><li>MySQL</li><li>Python</li><li>JavaScript</li><li>PHP</li></ul></div>
+      </div>
+    </section>
+    <section id="projects" class="section mountain-light" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">NA PRÁTICA</p><h2 id="projects-title">Projetos &amp; entregas.</h2></div><p>Aplicações pessoais e experiências profissionais.</p></div>
+        <div class="project-carousel" role="region" aria-label="Projetos" tabindex="0">
+          <div class="project-container" id="project-list">
+            <article class="project">
+              <div class="project-visual project-diagram"><span class="diagram-label">RFID + GESTÃO PATRIMONIAL</span><div class="diagram-flow"><span>Leitura RFID</span><span>Eventos</span><strong>Patrimônio</strong></div><p>Identificar. Acompanhar. Conciliar.</p></div>
+              <div class="project-copy"><p class="eyebrow">EXPERIÊNCIA PROFISSIONAL · RFMOBI</p><h3>Gestão patrimonial &amp; RFID</h3><p>Evolução de portais de monitoramento, cadastros, filtros, históricos e relatórios. Atuação em rotinas de aquisição, movimentação, conciliação e cancelamento de bens.</p><p>Tratamento de etiquetas EPC, validação de gateways e leitores e exportações para PDF e Excel.</p><ul class="tags"><li>C#</li><li>ASP.NET</li><li>MySQL</li><li>RFID</li></ul><p class="project-note">Projeto profissional. Código e dados internos não são disponibilizados.</p></div>
+            </article>
+            <article class="project">
+              <div class="project-visual project-diagram diagram-dark"><span class="diagram-label">SISTEMAS QUE CONVERSAM</span><div class="diagram-flow"><span>ERP / API</span><span>Integração</span><strong>Aplicação</strong></div><p>Dados consistentes entre sistemas.</p></div>
+              <div class="project-copy"><p class="eyebrow">EXPERIÊNCIA PROFISSIONAL · RFMOBI</p><h3>Integrações com ERPs</h3><p>Desenvolvimento e manutenção de rotinas de importação e sincronização de bens, locais e parâmetros, com atuação em fluxos de TOTVS RM e Noxtec/MV.</p><p>Mapeamento de unidades e locais, adaptação de estruturas de banco e verificações de consistência e duplicidade em ambiente de teste.</p><ul class="tags"><li>C#</li><li>APIs REST</li><li>SQL</li><li>JSON / XML</li></ul><p class="project-note">Descrição da atuação, sem expor acessos ou informações de clientes.</p></div>
+            </article>
+            <article class="project">
+              <div class="project-visual project-diagram"><span class="diagram-label">COMINGUPAPP</span><div class="diagram-flow"><span>Cardápio</span><span>Pedido</span><strong>Retirada QR</strong></div><p>Do catálogo ao atendimento.</p></div>
+              <div class="project-copy"><p class="eyebrow">APLICAÇÃO WEB</p><h3>ComingUpApp</h3><p>Evolução de sistema para restaurantes com catálogo, ingredientes, pedidos e retirada por QR. Ajustes de layout para celular e desktop e importação de produtos por CSV.</p><p>Validação de preços e cupons no servidor, melhorias de autenticação e recuperação de acesso e testes dos fluxos de atendimento no IIS.</p><ul class="tags"><li>PHP</li><li>JavaScript</li><li>MySQL</li><li>IIS</li></ul></div>
+            </article>
+            <article class="project">
+              <div class="project-visual"><img src="assets/controle-financeiro.webp" alt="Interface do aplicativo de controle financeiro" width="898" height="729" loading="lazy" decoding="async"></div>
+              <div class="project-copy"><p class="eyebrow">PROJETO PESSOAL</p><h3>Controle financeiro</h3><p>Aplicativo para registrar gastos e planejar metas financeiras, com interface gráfica em Tkinter e armazenamento local em SQLite.</p><p>Um projeto para transformar informações do dia a dia em uma visão mais organizada das finanças.</p><ul class="tags"><li>Python</li><li>Tkinter</li><li>SQLite</li></ul><a class="text-link" href="https://github.com/ErickMeucci/ControleDeFinancas" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a></div>
+            </article>
+            <article class="project">
+              <div class="project-visual"><img src="assets/portfolio.webp" alt="Captura da primeira versão do portfólio de Erick Meucci" width="960" height="482" loading="lazy" decoding="async"></div>
+              <div class="project-copy"><p class="eyebrow">PROJETO PESSOAL</p><h3>Portfólio em evolução</h3><p>Site para apresentar projetos, trajetória e contatos. Desenvolvido com HTML, CSS e JavaScript, preservando a identidade visual das montanhas e a paleta neutra.</p><p>Foco em navegação acessível, adaptação a diferentes dispositivos e conteúdo disponível mesmo sem JavaScript.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><a class="text-link" href="https://github.com/ErickMeucci/Protifoio2.0" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a></div>
+            </article>
+            <article class="project">
+              <div class="project-visual project-diagram diagram-dark"><span class="diagram-label">VÍDEO COM CÓDIGO</span><div class="video-type"><span>Corte.</span><span>Legenda.</span><strong>Movimento.</strong></div></div>
+              <div class="project-copy"><p class="eyebrow">PROJETO COMPLEMENTAR</p><h3>Edição com Remotion</h3><p>Montagem de vídeo com cortes de pausas e repetições, legendas, destaque de palavras e elementos gráficos animados.</p><p>Organização de projeto editável e legendas em SRT, explorando o uso de código na criação audiovisual.</p><ul class="tags"><li>Remotion</li><li>Legendas SRT</li><li>Animação</li></ul></div>
+            </article>
+          </div>
+          <div class="carousel-controls" hidden><button type="button" class="carousel-button" data-project-prev aria-controls="project-list" aria-label="Projeto anterior">Anterior</button><p class="project-status" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="carousel-button" data-project-next aria-controls="project-list" aria-label="Próximo projeto">Próximo</button></div>
         </div>
+      </div>
     </section>
-
-    <section id="projects">
-        <h2>Projetos</h2>
-        <div class="arrow_left">&#9664;</div> <!-- Seta para a esquerda -->
-        
-        <div class="project-container">
-            <div class="project active"> <!-- Primeiro projeto deve ter a classe active -->
-                <h3>Aplicativo de Controle Financeiro - Python/Tkinter/SQLite</h3>
-                <p>Criação de um aplicativo para gestão financeira, permitindo o controle de gastos e o planejamento de metas financeiras.</p>
-                <p>Uso de Python e banco de dados SQLite para armazenamento seguro e eficiente das informações.</p>
-                <img src="Fotos-projeto/controle-financeiro.jpeg" alt="Imagem do Projeto">
-                <a href="https://github.com/ErickMeucci/ControleDeFinancas" target="_blank">Veja o projeto</a>
-            </div>
-            
-            <div class="project"> <!-- Segundo projeto -->
-                <h3>Portfólio Online - HTML/CSS/JavaScript</h3>
-                <p>Desenvolvimento de um portfólio online para apresentar meus projetos e habilidades. Inclui seções para projetos, currículo e contato.</p>
-                <p>Uso de HTML, CSS e JavaScript para criar uma interface responsiva e interativa.</p>
-                <img src="Fotos-projeto/Potifoleo do 0.png" alt="Imagem do Projeto">
-                <a href="https://github.com/ErickMeucci/Protifolio-do-zero" target="_blank">Veja o projeto</a>
-            </div>
+    <section id="resume" class="section mountain-white" aria-labelledby="resume-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">TRAJETÓRIA</p><h2 id="resume-title">Experiência que evolui.</h2></div><a class="button button-outline" href="assets/Curriculo_Erick_Meucci.pdf" download>Baixar currículo em PDF</a></div>
+        <div class="resume-grid">
+          <div class="experience"><h3>Experiência profissional</h3>
+            <article class="experience-item"><p class="date">2026 - Atual</p><h4>Desenvolvedor de software <span>· RFMobi</span></h4><p>Desenvolvimento e manutenção de sistemas em C# e ASP.NET, integrações com ERPs e APIs, gestão patrimonial, RFID e análise de dados em MySQL.</p><p>Implementação de relatórios e funcionalidades, diagnóstico de falhas e validação em bases isoladas e no IIS.</p></article>
+            <article class="experience-item"><p class="date">2025</p><h4>Estagiário <span>· RFMobi</span></h4></article>
+            <article class="experience-item"><p class="date">01/2024</p><h4>Programador freelancer</h4><p>Desenvolvimento de soluções personalizadas, aplicações em Python e interfaces responsivas com HTML, CSS e JavaScript.</p></article>
+            <article class="experience-item"><p class="date">03/2021</p><h4>Bartender freelancer <span>· Boteco em Casa</span></h4><p>Atendimento ao cliente com foco na qualidade do serviço e na experiência do público.</p></article>
+          </div>
+          <aside class="resume-details" aria-label="Formação e competências">
+            <div><h3>Formação acadêmica</h3><h4>Análise e Desenvolvimento de Sistemas</h4><p>Faculdade Impacta · Superior<br>Julho/2023 - Dezembro/2025</p></div>
+            <div><h3>Competências técnicas</h3><ul class="tags"><li>C+</li><li>C#</li><li>ASP.NET Web Forms</li><li>.NET</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Python</li><li>PHP</li><li>SQL</li><li>MySQL</li><li>SQLite</li><li>APIs REST</li><li>JSON / XML</li><li>RFID / EPC</li><li>IIS</li><li>PowerShell</li></ul></div>
+            <div><h3>Certificações</h3><p><strong>Python 3 - Mundo 1 · 40 horas</strong><br>Curso em Vídeo · Jan/2024</p><p><strong>Crie um site simples usando HTML, CSS e JavaScript</strong><br>Fundação Bradesco · Set/2023</p></div>
+            <div><h3>Idiomas</h3><p>Inglês básico · Espanhol básico</p></div>
+          </aside>
         </div>
-    
-        <div class="arrow_right">&#9654;</div> <!-- Seta para a direita -->
+      </div>
     </section>
-    
-    
-    
-
-    <section id="resume">
-        <div>
-            <h2>Currículo</h2>
-            <h3>Experiência Profissional</h3>
-            <p><strong>- Programador Freelancer, 01/2024 - Atual</strong></p>
-            <p>Desenvolvimento e implementação de soluções personalizadas para clientes individuais.</p>
-            <p>Transformação de ideias em aplicações funcionais e práticas.</p>
-            <p>Habilidades em linguagens como Python, HTML, CSS e frameworks para criar interfaces intuitivas e responsivas</p>
-        <!-- Adicione mais experiências conforme necessário -->
-
-            <p><strong>- Bartender Freelancer | Boteco em Casa, 03/2021 - Atual</strong></p>
-            <p>Atendimento focado em proporcionar uma experiência de alta qualidade aos clientes.</p>
-        
-
-            <h3>Formação Acadêmica</h3>
-            <p>Análise e Desenvolvimento de Sistemas ,Faculdade Impacta— Superior</p>
-            <p>Julho de 2023 - Dezembro de 2025</p>
-
-            <h3>Habilidades Técnicas</h3>
-            <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>Javascript</li>
-                <li>C+</li>
-                <li>SQL</li>
-                <li>Python</li>
-            </ul>
-
-            <h3>Certificações e Prêmios</h3>
-            <p><b>Python 3 – Mundo 1 [40 Horas]</b></p>
-            <p>Curso em Vídeo, Emitido em: Jan/2024</p>
-            <p><b>Crie um site simples usando HTML, CSS e JavaScript</b></p>
-            <p>Fundação Bradesco, Emitido em: Set/2023</p>
-        <!-- Adicione mais certificações conforme necessário -->
-        </div>
+    <section id="contact" class="section mountain-light" aria-labelledby="contact-title">
+      <div class="container contact-content"><p class="eyebrow">VAMOS CONVERSAR</p><h2 id="contact-title">Uma ideia.<br>Uma próxima solução.</h2><p>Para conversar sobre projetos, desenvolvimento ou oportunidades profissionais, entre em contato.</p><a class="contact-email" href="mailto:erickmeuccii@gmail.com">erickmeuccii@gmail.com</a><div class="contact-links"><a href="https://wa.me/5511984482804" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/in/erick-meucci/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ErickMeucci" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
     </section>
-
-    <section id="contact">
-        <h2>Contato</h2>
-        <p>Email: <a href="mailto:erickmeuccii@gmail.com">erickmeuccii@gmail.com</a></p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/erick-meucci/" target="_blank">linkedin.com/in/erick-meucci</a></p>
-        <p>GitHub: <a href="https://github.com/ErickMeucci" target="_blank">github.com/erickmeucci</a></p>
-        <p>Whatsapp: <a href="https://api.whatsapp.com/send/?phone=5511984482804&text=Ol%C3%A1%2C+tudo+bem%3F&type=phone_number&app_absent=0" target="_blank">Contato</a></p>
-    </section>
-    <footer>
-        <p> 2024 Erick Meucci. Todos os direitos reservados.</p>
-    </footer>
-    <script src="script.js"></script>
+  </main>
+  <footer><div class="container footer-content"><p>© <span data-year>2026</span> Erick Meucci. Todos os direitos reservados.</p><a href="#home">Voltar ao início</a></div></footer>
 </body>
 </html>
